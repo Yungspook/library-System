@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Book - Library System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+        .book-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .book-info h2 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+        .book-info p {
+            margin: 5px 0;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Loan Book</h1>
+    
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/add_book">Add Book</a>
+        <a href="/loans">View Loans</a>
+    </div>
+
+    <div class="form-container">
+        <div class="book-info">
+            <h2>{{ book.title }}</h2>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Price:</strong> ${{ "%.2f"|format(book.price) }}</p>
+            <p><strong>Available Copies:</strong> {{ book.available_copies }}</p>
+            <p><strong>Total Copies:</strong> {{ book.total_copies }}</p>
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="borrower_name">Borrower Name:</label>
+                <input type="text" id="borrower_name" name="borrower_name" required>
+            </div>
+            
+            <input type="submit" value="Loan Book (14 days)">
+        </form>
+    </div>
+</body>
+</html>

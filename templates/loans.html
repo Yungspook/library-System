@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Active Loans - Library System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .overdue {
+            background-color: #ffeeba;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #007bff;
+        }
+        .btn-success {
+            background-color: #28a745;
+        }
+        .no-loans {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            color: #666;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Active Loans</h1>
+    
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/add_book">Add Book</a>
+        <a href="/loans">View Loans</a>
+    </div>
+
+    {% if loans %}
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Borrower</th>
+                <th>Loan Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr class="{% if loan.due_date < now() %}overdue{% endif %}">
+                <td>{{ loan.title }}</td>
+                <td>{{ loan.author }}</td>
+                <td>{{ loan.borrower_name }}</td>
+                <td>{{ loan.loan_date }}</td>
+                <td>{{ loan.due_date }}</td>
+                <td>
+                    {% if loan.due_date < now() %}
+                        <span style="color: #dc3545; font-weight: bold;">Overdue</span>
+                    {% else %}
+                        <span style="color: #28a745;">Active</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/return_book/{{ loan.id }}" class="btn btn-success">Return</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-loans">
+        No active loans at the moment.
+    </div>
+    {% endif %}
+</body>
+</html>
